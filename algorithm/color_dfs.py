@@ -6,7 +6,7 @@ u: 現在のノード
 """
 
 
-def color_dfs(g, color, parent, u):  # 閉路検索&閉路復元
+def color_dfs_2(g, color, parent, u):  # 閉路検索&閉路復元
     color[u] = 1  # 処理中にする
 
     for v in g[u]:
@@ -28,7 +28,7 @@ def color_dfs(g, color, parent, u):  # 閉路検索&閉路復元
 
         # 未訪問（白）の場合は再帰的に探索
         parent[v] = u
-        result = color_dfs(g, color, parent, v)
+        result = color_dfs_2(g, color, parent, v)
         if result:
             return result
         parent[v] = -1
